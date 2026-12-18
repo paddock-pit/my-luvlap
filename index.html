@@ -1,5 +1,18 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Love Lap</title>
-<meta http-equiv="refresh" content="0;url=https://luvlap.me/">
-<style>html,body{margin:0;background:#08080a;color:#ccc;font:14px sans-serif;text-align:center}p{margin-top:30vh}a{color:#fff}</style></head>
-<body><p><a href="https://luvlap.me/">luvlap.me</a></p></body></html>
+<style>html,body{margin:0;background:#08080a}</style></head>
+<body>
+<script>
+// 갠홈 엔진(yvan.love)의 화면을 그대로 가져와서, 주소 뒤 이름(my.luvlap.me/이름)의 홈을 보여 줘요
+(function(){
+  var ENGINE = 'https://yvan.love/';
+  fetch(ENGINE + 'index.html?t=' + Math.floor(Date.now() / 60000), { cache: 'no-cache' })
+    .then(function(r){ return r.text(); })
+    .then(function(h){
+      h = h.replace(/(src|href)="(?!https?:|#|data:|\/\/|mailto:)([^"]+)"/g, '$1="' + ENGINE + '$2"');
+      document.open(); document.write(h); document.close();
+    })
+    .catch(function(){ document.body.innerHTML = '<p style="color:#ccc;font:14px sans-serif;text-align:center;margin-top:30vh">잠시 후 다시 열어 주세요.</p>'; });
+})();
+</script>
+</body></html>
